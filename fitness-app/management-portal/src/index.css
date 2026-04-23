@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #22c55e;
+  --color-primary-dark: #16a34a;
+  --color-secondary: #3b82f6;
+  --color-dark-bg: #0b0f19;
+  --color-dark-card: rgba(255, 255, 255, 0.05);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+body.default-dark {
+  --color-primary: #22c55e;
+  --color-primary-dark: #16a34a;
+  --color-bg: #0b0f19;
+  --color-card-bg: rgba(255, 255, 255, 0.05);
+}
+
+body.midnight-blue {
+  --color-primary: #3b82f6;
+  --color-primary-dark: #2563eb;
+  --color-bg: #0f172a;
+  --color-card-bg: rgba(59, 130, 246, 0.08);
+}
+
+body.mint-green {
+  --color-primary: #10b981;
+  --color-primary-dark: #059669;
+  --color-bg: #064e3b;
+  --color-card-bg: rgba(16, 185, 129, 0.08);
+}
+
+body.sunset-orange {
+  --color-primary: #f97316;
+  --color-primary-dark: #ea580c;
+  --color-bg: #431407;
+  --color-card-bg: rgba(249, 115, 22, 0.08);
+}
+
+body.cyberpunk {
+  --color-primary: #d946ef;
+  --color-primary-dark: #c026d3;
+  --color-bg: #2e1065;
+  --color-card-bg: rgba(217, 70, 239, 0.1);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg, #0b0f19);
+  color: white;
+  font-family: var(--font-sans);
+  transition: background-color 0.5s ease;
+}
+
+.glass-panel {
+  background: var(--color-card-bg, rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Remove up/down spinners from number inputs */
+input[type="number"]::-webkit-inner-spin-button, 
+input[type="number"]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+
+input[type="number"] {
+  -moz-appearance: textfield; /* Firefox */
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+.custom-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+/* Smooth page transitions */
+* { box-sizing: border-box; }
+

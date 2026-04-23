@@ -1,0 +1,77 @@
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: fitness_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: Divy@nshu27k
+      MYSQL_DATABASE: fitness_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - fitness_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 10s
+      retries: 5
+
+  fitness-backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: fitness_backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/fitness_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: Divy@nshu27k
+    networks:
+      - fitness_network
+
+  founder-portal:
+    build:
+      context: ./founder-portal
+      dockerfile: Dockerfile
+    container_name: fitness_founder
+    ports:
+      - "5172:80"
+    depends_on:
+      - fitness-backend
+    networks:
+      - fitness_network
+
+  management-portal:
+    build:
+      context: ./management-portal
+      dockerfile: Dockerfile
+    container_name: fitness_mgmt
+    ports:
+      - "5173:80"
+    depends_on:
+      - fitness-backend
+    networks:
+      - fitness_network
+
+  client-portal:
+    build:
+      context: ./client-portal
+      dockerfile: Dockerfile
+    container_name: fitness_user
+    ports:
+      - "5174:80"
+    depends_on:
+      - fitness-backend
+    networks:
+      - fitness_network
+
+volumes:
+  db_data:
+
+networks:
+  fitness_network:
+    driver: bridge
